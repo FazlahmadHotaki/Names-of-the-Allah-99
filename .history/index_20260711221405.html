@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asma’ul Husna · 99 Names of Allah</title>
+    <!-- Google Font for elegant Arabic & Pashto support -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b1a2e 0%, #1a2f3f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1rem;
+            font-family: 'Amiri', 'Noto Nastaliq Urdu', serif;
+        }
+
+        .main-card {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 64px 64px 48px 48px;
+            padding: 2rem 2rem 3rem;
+            box-shadow: 0 25px 50px -8px rgba(0,0,0,0.8), inset 0 2px 4px rgba(255,255,255,0.05);
+            border: 1px solid rgba(255, 215, 150, 0.15);
+        }
+
+        /* header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #f5e7d3;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.6);
+            letter-spacing: 2px;
+            word-spacing: 6px;
+        }
+
+        .header h1 span {
+            color: #e8c78c;
+            font-weight: 400;
+        }
+
+        .header .sub {
+            font-size: 1.2rem;
+            color: #b9cfd4;
+            background: rgba(0, 0, 0, 0.25);
+            display: inline-block;
+            padding: 0.3rem 2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            margin-top: 0.5rem;
+            border: 1px solid rgba(255, 215, 150, 0.2);
+        }
+
+        /* meaning display */
+        .meaning-panel {
+            background: rgba(10, 25, 35, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 80px;
+            padding: 1.2rem 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            border: 1px solid #e4c9a0;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.7);
+            transition: all 0.2s ease;
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .meaning-panel .selected-name {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #ffecce;
+            line-height: 1.4;
+            font-family: 'Amiri', 'Noto Nastaliq Urdu', serif;
+        }
+
+        .meaning-panel .selected-meaning {
+            font-size: 2rem;
+            font-weight: 400;
+            color: #f2e1c0;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.3rem 1.8rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin: 0.5rem auto 0;
+            direction: rtl;
+            font-family: 'Noto Nastaliq Urdu', 'Amiri', serif;
+            letter-spacing: 0.5px;
+        }
+
+        .meaning-panel .placeholder {
+            font-size: 1.6rem;
+            color: #b6cdd4;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        /* grid */
+        .names-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 1.1rem;
+        }
+
+        .name-card {
+            background: rgba(20, 40, 55, 0.5);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(220, 200, 160, 0.2);
+            border-radius: 60px 20px 60px 20px;
+            padding: 1rem 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+        }
+
+        .name-card:hover {
+            transform: scale(1.02) translateY(-3px);
+            background: rgba(50, 80, 100, 0.6);
+            border-color: #e8c78c;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+        }
+
+        .name-card:active {
+            transform: scale(0.97);
+        }
+
+        .name-card .arabic {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #faf0e0;
+            line-height: 1.3;
+            font-family: 'Amiri', 'Noto Nastaliq Urdu', serif;
+        }
+
+        .name-card .number {
+            font-size: 0.8rem;
+            color: #b0c9d0;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.1rem 0.8rem;
+            border-radius: 40px;
+            margin-top: 6px;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+
+        .name-card .translit {
+            font-size: 0.9rem;
+            color: #d4c9b0;
+            margin-top: 4px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* footer */
+        .footer-note {
+            margin-top: 3.5rem;
+            text-align: center;
+            color: #7d9aa5;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255, 215, 150, 0.1);
+            padding-top: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-note span {
+            color: #d8b47a;
+        }
+
+        /* responsive */
+        @media (max-width: 700px) {
+            .main-card { padding: 1.5rem 0.8rem; border-radius: 40px; }
+            .header h1 { font-size: 2.2rem; }
+            .meaning-panel { border-radius: 50px; padding: 1rem 0.8rem; min-height: 90px; }
+            .meaning-panel .selected-name { font-size: 2rem; }
+            .meaning-panel .selected-meaning { font-size: 1.5rem; padding: 0.2rem 1.2rem; }
+            .names-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.8rem; }
+            .name-card { min-height: 80px; padding: 0.8rem 0.2rem; }
+            .name-card .arabic { font-size: 1.4rem; }
+        }
+
+        @media (max-width: 480px) {
+            .names-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+        }
+
+        /* scroll styling */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #1a2f3f; border-radius: 20px; }
+        ::-webkit-scrollbar-thumb { background: #c7a87b; border-radius: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <div class="header">
+        <h1>﷽ <span>·</span> Asma’ul Husna</h1>
+        <div class="sub">✦ 99 Names of Allah ✦</div>
+    </div>
+
+    <!-- dynamic meaning panel -->
+    <div class="meaning-panel" id="meaningPanel">
+        <div class="selected-name" id="selectedName">ﷲ</div>
+        <div class="selected-meaning" id="selectedMeaning">● د غاړې کلیک وکړئ ●</div>
+        <div class="placeholder" id="placeholderHint" style="display: none;"></div>
+    </div>
+
+    <!-- grid of 99 names -->
+    <div class="names-grid" id="namesGrid"></div>
+
+    <div class="footer-note">
+        <span>✦</span> د نوم پر سر کلیک وکړئ — معنی په پښتو ښکاره شي <span>✦</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- 99 NAMES (Arabic, transliteration, Pashto meaning) ----------
+        const namesData = [
+            { arabic: "الرحمن", translit: "Ar-Rahman", meaning: "بې حده مهربان" },
+            { arabic: "الرحيم", translit: "Ar-Rahim", meaning: "ډېر رحم کوونکی" },
+            { arabic: "الملك", translit: "Al-Malik", meaning: "پاچا (حقیقی مالک)" },
+            { arabic: "القدوس", translit: "Al-Quddus", meaning: "پاک (له هر عیبه پاک)" },
+            { arabic: "السلام", translit: "As-Salam", meaning: "سوله او امن ورکوونکی" },
+            { arabic: "المؤمن", translit: "Al-Mu'min", meaning: "امان ورکوونکی (باور کوونکی)" },
+            { arabic: "المهيمن", translit: "Al-Muhaymin", meaning: "ساتونکی (څارونکی)" },
+            { arabic: "العزيز", translit: "Al-'Aziz", meaning: "ځواکمن (غالب)" },
+            { arabic: "الجبار", translit: "Al-Jabbar", meaning: "زورور (اصلاح کوونکی)" },
+            { arabic: "المتكبر", translit: "Al-Mutakabbir", meaning: "لوی (عظمت والا)" },
+            { arabic: "الخالق", translit: "Al-Khaliq", meaning: "پیدا کوونکی" },
+            { arabic: "البارئ", translit: "Al-Bari'", meaning: "جوړونکی (بې مثاله جوړونکی)" },
+            { arabic: "المصور", translit: "Al-Musawwir", meaning: "شکل ورکوونکی" },
+            { arabic: "الغفار", translit: "Al-Ghaffar", meaning: "ډېر بخښونکی" },
+            { arabic: "القهار", translit: "Al-Qahhar", meaning: "مجبور کوونکی (غالب)" },
+            { arabic: "الوهاب", translit: "Al-Wahhab", meaning: "ډېر ورکوونکی" },
+            { arabic: "الرزاق", translit: "Ar-Razzaq", meaning: "روزۍ ورکوونکی" },
+            { arabic: "الفتاح", translit: "Al-Fattah", meaning: "پرانیستونکی (فیصله کوونکی)" },
+            { arabic: "العليم", translit: "Al-'Alim", meaning: "ډېر پوه" },
+            { arabic: "القابض", translit: "Al-Qabid", meaning: "نیوونکی (تنګ کوونکی)" },
+            { arabic: "الباسط", translit: "Al-Basit", meaning: "پراخونکی (فراخ کوونکی)" },
+            { arabic: "الخافض", translit: "Al-Khafid", meaning: "ټیټوونکی (رسوا کوونکی)" },
+            { arabic: "الرافع", translit: "Ar-Rafi'", meaning: "پورته کوونکی" },
+            { arabic: "المعز", translit: "Al-Mu'izz", meaning: "عزت ورکوونکی" },
+            { arabic: "المذل", translit: "Al-Mudhill", meaning: "ذلیل کوونکی" },
+            { arabic: "السميع", translit: "As-Sami'", meaning: "ډېر اورېدونکی" },
+            { arabic: "البصير", translit: "Al-Basir", meaning: "ډېر لیدونکی" },
+            { arabic: "الحكم", translit: "Al-Hakam", meaning: "فیصله کوونکی (حکم والا)" },
+            { arabic: "العدل", translit: "Al-'Adl", meaning: "ډېر عادل" },
+            { arabic: "اللطيف", translit: "Al-Latif", meaning: "نرم (مهربان)" },
+            { arabic: "الخبير", translit: "Al-Khabir", meaning: "ښه خبردار" },
+            { arabic: "الحليم", translit: "Al-Halim", meaning: "ډېر زغمونکی" },
+            { arabic: "العظيم", translit: "Al-'Azim", meaning: "ډېر لوی" },
+            { arabic: "الغفور", translit: "Al-Ghafur", meaning: "بخښونکی" },
+            { arabic: "الشكور", translit: "Ash-Shakur", meaning: "ډېر قدردان" },
+            { arabic: "العلي", translit: "Al-'Ali", meaning: "ډېر لوړ" },
+            { arabic: "الكبير", translit: "Al-Kabir", meaning: "ډېر لوی (بزرګ)" },
+            { arabic: "الحفيظ", translit: "Al-Hafiz", meaning: "ساتونکی (حفاظت کوونکی)" },
+            { arabic: "المقيت", translit: "Al-Muqit", meaning: "قوت ورکوونکی" },
+            { arabic: "الحسيب", translit: "Al-Hasib", meaning: "حساب کوونکی (کافي)" },
+            { arabic: "الجليل", translit: "Al-Jalil", meaning: "عظمت والا" },
+            { arabic: "الكريم", translit: "Al-Karim", meaning: "ډېر سخي" },
+            { arabic: "الرقيب", translit: "Ar-Raqib", meaning: "څارونکی (نظاره کوونکی)" },
+            { arabic: "المجيب", translit: "Al-Mujib", meaning: "ځواب ورکوونکی" },
+            { arabic: "الواسع", translit: "Al-Wasi'", meaning: "پراخ (فراخ)" },
+            { arabic: "الحكيم", translit: "Al-Hakim", meaning: "ډېر حکیم" },
+            { arabic: "الودود", translit: "Al-Wadud", meaning: "محبت کوونکی" },
+            { arabic: "المجيد", translit: "Al-Majid", meaning: "ډېر جلیل" },
+            { arabic: "الباعث", translit: "Al-Ba'ith", meaning: "پورته کوونکی (ژوندي کوونکی)" },
+            { arabic: "الشهيد", translit: "Ash-Shahid", meaning: "ګواه" },
+            { arabic: "الحق", translit: "Al-Haqq", meaning: "حق (ریښتینی)" },
+            { arabic: "الوكيل", translit: "Al-Wakil", meaning: "کارسپارونکی (ټاکل شوی)" },
+            { arabic: "القوي", translit: "Al-Qawiyy", meaning: "ځواکمن" },
+            { arabic: "المتين", translit: "Al-Matin", meaning: "مضبوط" },
+            { arabic: "الولي", translit: "Al-Waliyy", meaning: "ملګری (ساتونکی)" },
+            { arabic: "الحميد", translit: "Al-Hamid", meaning: "ډېر ستایل شوی" },
+            { arabic: "المحصي", translit: "Al-Muhsi", meaning: "شمېرونکی (احصاء کوونکی)" },
+            { arabic: "المبدئ", translit: "Al-Mubdi'", meaning: "پیل کوونکی (پیدا کوونکی)" },
+            { arabic: "المعيد", translit: "Al-Mu'id", meaning: "بیا راګرځوونکی" },
+            { arabic: "المحيي", translit: "Al-Muhyi", meaning: "ژوندی کوونکی" },
+            { arabic: "المميت", translit: "Al-Mumit", meaning: "مرګ ورکوونکی" },
+            { arabic: "الحي", translit: "Al-Hayy", meaning: "تل ژوندی" },
+            { arabic: "القيوم", translit: "Al-Qayyum", meaning: "تل پايدونکی (پاینده)" },
+            { arabic: "الواجد", translit: "Al-Wajid", meaning: "موندونکی (بې نیازه)" },
+            { arabic: "الماجد", translit: "Al-Majid", meaning: "ډېر عزتمند" },
+            { arabic: "الواحد", translit: "Al-Wahid", meaning: "یو (بې شریکه)" },
+            { arabic: "الأحد", translit: "Al-Ahad", meaning: "یوازینی (بې نظیره)" },
+            { arabic: "الصمد", translit: "As-Samad", meaning: "بې نیازه (ټول ورته اړ دي)" },
+            { arabic: "القادر", translit: "Al-Qadir", meaning: "ځواکمن (توانا)" },
+            { arabic: "المقتدر", translit: "Al-Muqtadir", meaning: "غوره قدرت والا" },
+            { arabic: "المقدم", translit: "Al-Muqaddim", meaning: "مخکې کوونکی" },
+            { arabic: "المؤخر", translit: "Al-Mu'akhkhir", meaning: "شاته کوونکی" },
+            { arabic: "الأول", translit: "Al-Awwal", meaning: "لومړی (له هر څه مخکې)" },
+            { arabic: "الأخر", translit: "Al-Akhir", meaning: "وروستنی (له هر څه وروسته)" },
+            { arabic: "الظاهر", translit: "Az-Zahir", meaning: "ښکاره (پیدا)" },
+            { arabic: "الباطن", translit: "Al-Batin", meaning: "پټ (پنهان)" },
+            { arabic: "الوالي", translit: "Al-Wali", meaning: "حاکم (والی)" },
+            { arabic: "المتعالي", translit: "Al-Muta'ali", meaning: "ډېر اوچت" },
+            { arabic: "البر", translit: "Al-Barr", meaning: "ډېر نیک (ښه)" },
+            { arabic: "التواب", translit: "At-Tawwab", meaning: "توبه قبلوونکی" },
+            { arabic: "المنتقم", translit: "Al-Muntaqim", meaning: "انتقام اخيستونکی" },
+            { arabic: "العفو", translit: "Al-'Afuww", meaning: "ډېر معاف کوونکی" },
+            { arabic: "الرؤف", translit: "Ar-Ra'uf", meaning: "ډېر مهربان" },
+            { arabic: "مالك الملك", translit: "Malik-ul-Mulk", meaning: "د سلطنت مالک" },
+            { arabic: "ذو الجلال والإكرام", translit: "Dhul-Jalali wal-Ikram", meaning: "د جلال او عزت خاوند" },
+            { arabic: "المقسط", translit: "Al-Muqsit", meaning: "انصاف کوونکی" },
+            { arabic: "الجامع", translit: "Al-Jami'", meaning: "ټولونکی (جمع کوونکی)" },
+            { arabic: "الغني", translit: "Al-Ghani", meaning: "بې نیازه" },
+            { arabic: "المغني", translit: "Al-Mughni", meaning: "غني کونکی (بې نیاز کوونکی)" },
+            { arabic: "المانع", translit: "Al-Mani'", meaning: "مخ نیوونکی (منع کوونکی)" },
+            { arabic: "الضار", translit: "Ad-Darr", meaning: "زیان رسوونکی" },
+            { arabic: "النافع", translit: "An-Nafi'", meaning: "ګټه رسوونکی" },
+            { arabic: "النور", translit: "An-Nur", meaning: "رڼا (روښانه کوونکی)" },
+            { arabic: "الهادي", translit: "Al-Hadi", meaning: "لارښود (هدایت کوونکی)" },
+            { arabic: "البديع", translit: "Al-Badi'", meaning: "بې ساری جوړونکی" },
+            { arabic: "الباقي", translit: "Al-Baqi", meaning: "تل پاتې (همېشني)" },
+            { arabic: "الوارث", translit: "Al-Warith", meaning: "وارث (هر څه یې پاتې کیږي)" },
+            { arabic: "الرشيد", translit: "Ar-Rashid", meaning: "سمه لار ښودونکی" },
+            { arabic: "الصبور", translit: "As-Sabur", meaning: "ډېر زغمونکی" }
+        ];
+
+        // ---------- render grid ----------
+        const grid = document.getElementById('namesGrid');
+        const selectedNameEl = document.getElementById('selectedName');
+        const selectedMeaningEl = document.getElementById('selectedMeaning');
+        const placeholderHint = document.getElementById('placeholderHint');
+
+        // clear any existing
+        grid.innerHTML = '';
+
+        namesData.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'name-card';
+            card.setAttribute('data-index', index);
+
+            const num = (index + 1).toString().padStart(2, '0');
+
+            const arabicSpan = document.createElement('div');
+            arabicSpan.className = 'arabic';
+            arabicSpan.textContent = item.arabic;
+
+            const translitSpan = document.createElement('div');
+            translitSpan.className = 'translit';
+            translitSpan.textContent = item.translit;
+
+            const numberSpan = document.createElement('div');
+            numberSpan.className = 'number';
+            numberSpan.textContent = num;
+
+            card.appendChild(arabicSpan);
+            card.appendChild(translitSpan);
+            card.appendChild(numberSpan);
+
+            // click event to show meaning
+            card.addEventListener('click', function(e) {
+                const idx = parseInt(this.getAttribute('data-index'), 10);
+                const data = namesData[idx];
+                if (data) {
+                    // show arabic name + meaning in Pashto
+                    selectedNameEl.textContent = data.arabic + '  ·  ' + data.translit;
+                    selectedMeaningEl.textContent = data.meaning;
+                    placeholderHint.style.display = 'none';
+                    // subtle animation (re-trigger)
+                    const panel = document.getElementById('meaningPanel');
+                    panel.style.transition = 'transform 0.08s';
+                    panel.style.transform = 'scale(0.99)';
+                    setTimeout(() => { panel.style.transform = 'scale(1)'; }, 80);
+                }
+            });
+
+            grid.appendChild(card);
+        });
+
+        // set default: show first name's meaning on load? 
+        // we want a nice placeholder: "click any name" 
+        // but we also set first name as default? we will show placeholder.
+        // after load, show first name meaning optionally. 
+        // I'll set first name as active on load (so the page feels alive)
+        window.addEventListener('load', function() {
+            if (namesData.length > 0) {
+                const first = namesData[0];
+                selectedNameEl.textContent = first.arabic + '  ·  ' + first.translit;
+                selectedMeaningEl.textContent = first.meaning;
+                placeholderHint.style.display = 'none';
+                // highlight first card slightly? 
+                const firstCard = document.querySelector('.name-card');
+                if (firstCard) {
+                    firstCard.style.borderColor = '#e8c78c';
+                    firstCard.style.background = 'rgba(60, 90, 110, 0.6)';
+                }
+            }
+        });
+
+    })();
+</script>
+
+</body>
+</html>
